@@ -10,7 +10,7 @@ public class Solutions {
 
         // Create a copy so sorting does not change the original array
         int[] sorted = asteroids.clone();
-
+        
         // Sort the asteroids in ascending order
             // Will let the planet to destroy smaller asteroids first and accumulate enough mass to destroy larger ones
         Arrays.sort(sorted);
@@ -268,19 +268,58 @@ public class Solutions {
         // For each test, print the input, expected array, actual array,
         // and whether the test passed. Arrays.equals(...) may help.
 
-        // Display a heading for the Exercise 2 test results.
+        // Display a heading for the Exercise 2 test results
         System.out.println("===== Exercise 2: Modified Merge Sort =====");
         System.out.println();
 
-        // Test 1: Example 1.
-        // Multiples of 5 should appear first in ascending order,
-        // followed by the remaining numbers in ascending order.
+        // Test 1: Example 1
+        // Multiples of 5 should appear first in ascending order, followed by the remaining numbers in ascending order
         testMergeSort(
                 new int[]{10, 3, 25, 8, 6},
                 5,
                 new int[]{10, 25, 3, 6, 8}
         );
 
-        !!!!!!!!!!
+        // Test 2: Example 2
+        // Make sure multiples of 6 are prioritized even when they are scattered throughout the original array
+        testMergeSort(
+                new int[]{30, 45, 22, 9, 18, 39, 6, 12},
+                6,
+                new int[]{6, 12, 18, 30, 9, 22, 39, 45}
+        );
+
+        // Test 3: No values are divisible by k
+        // Since every number belongs to the non-divisible group, the result should be a normal ascending sort
+        testMergeSort(
+                new int[]{7, 3, 1, 5},
+                2,
+                new int[]{1, 3, 5, 7}
+        );
+
+        // Test 4: All values are divisible by k
+        // Since every number belongs to the divisible group, the result should also be a normal ascending sort
+        testMergeSort(
+                new int[]{20, 5, 15, 10},
+                5,
+                new int[]{5, 10, 15, 20}
+        );
+
+        // Test 5: Duplicate values
+        // Make sure that duplicate elements aren't removed and both groups are sorted correctly
+        testMergeSort(
+                new int[]{6, 3, 6, 2, 3, 2},
+                3,
+                new int[]{3, 3, 6, 6, 2, 2}
+        );
+
+        // Test 6: An already sorted array
+        // The input is already correct, so make sure that the algorithm maintains correct ordering
+        testMergeSort(
+                new int[]{2, 4, 6, 1, 3, 5},
+                2,
+                new int[]{2, 4, 6, 1, 3, 5}
+        );
+    }
+}
             
  
