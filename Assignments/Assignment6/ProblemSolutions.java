@@ -6,7 +6,7 @@
  *   and sort2Arrays methods. You should utilize the Java Collection Framework for
  *   these methods.
  *
- ********************************************************************/
+ ******************************************************************/
 
 import java.util.*;
 
@@ -32,10 +32,26 @@ class ProblemSolutions {
      */
 
     public boolean isSubset(int list1[], int list2[]) {
-
-        // ADD YOUR CODE HERE -- DON'T FORGET TO ADD YOUR NAME AT TOP OF FILE
-
-        return false;
+        // Create a HashMap to store the elements of list1
+        // The integer is the key, and true indicates its presence
+        HashMap<Integer, Boolean> hashTable = new HashMap<>();
+        // Iterate through list1 and insert each element into the HashMap
+        // Duplicate keys do not need separate entries for a subset check
+        for (int value : list1) {
+            hashTable.put(value, true);
+        }
+        // Iterate through list2 to check whether every element is also present in list1 or not
+        for (int value : list2) {
+            // containsKey() checks whether the value exists as a key
+            // HashMap lookup will take an average of O(1) time
+            if (!hashTable.containsKey(value)) {
+                // If even one element is missing, list2 is not a subset.
+                return false;
+            }
+        }
+        // If all elements are found, list2 is a subset of list1
+            // An empty list2 is also considered a subset
+        return true;
     }
 
 
@@ -57,12 +73,24 @@ class ProblemSolutions {
      */
 
     public int findKthLargest(int[] array, int k) {
-
-        // ADD YOUR CODE HERE
-
-        return 0;
+        // Create a PriorityQueue, which uses a min-heap by default
+        // The smallest element is always going to be at the front of the queue
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+        // Iterate through every element in the input array
+        for (int value : array) {
+            // Insert the current element into the priority queue
+            minHeap.offer(value);
+            // Keep only the k largest elements in the queue
+            // If the queue contains more than k elements then remove smallest element
+            if (minHeap.size() > k) {
+                minHeap.poll();
+            }
+        }
+        // The queue now contains the k largest elements
+        // The smallest of these elements is the kth largest element of the original array
+            // peek() retrieves the smallest element without removing it
+        return minHeap.peek();
     }
-
 
     /**
      * Method: sort2Arrays
@@ -81,10 +109,30 @@ class ProblemSolutions {
      */
 
     public int[] sort2Arrays(int[] array1, int[] array2) {
-
-        // ADD YOUR CODE HERE
-
-        return null;
+        // Create a min-heap to store elements from both arrays
+        // The smallest element will always be at the front
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+        // Insert every element from the first array
+        for (int value : array1) {
+            minHeap.offer(value);
+        }
+        // Insert every element from the second array
+            // PriorityQueue allows duplicate values to be stored
+        for (int value : array2) {
+            minHeap.offer(value);
+        }
+        // Create an output array large enough to contain every element from both input arrays
+        int[] sorted = new int[array1.length + array2.length];
+        // Repeatedly remove the smallest element from the queue
+            // Place it into the next position in the output array
+        for (int i = 0; i < sorted.length; i++) {
+            // poll() retrieves and removes the smallest element
+            // Repeating this operation produces ascending order
+            sorted[i] = minHeap.poll();
+        }
+        // Return the combined and sorted array
+            // Neither of the original input arrays is modified
+        return sorted;
     }
 
 }
