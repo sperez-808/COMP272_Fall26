@@ -1,6 +1,6 @@
 /******************************************************************
  *
- *   YOUR NAME / SECTION NUMBER
+ *   Shú Perez / 002
  *
  *   Assignment 8 - Graphs
  *
@@ -129,11 +129,55 @@ public class ProblemSolutions {
 
         int numNodes = adjMatrix.length;
 
-        // ADD YOUR CODE HERE - DO NOT FORGET TO ADD YOUR NAME / SECTION
-        // NUMBER AT THE TOP OF THE FILE.
+        // Keep track of which people have already been explored.
+        boolean[] visited = new boolean[numNodes];
 
-        throw new UnsupportedOperationException(
-                "not implemented: Implement numGroups()");
+        // Counts the number of separate connected components.
+        int groups = 0;
+
+        // Check every person in the graph.
+        for (int person = 0; person < numNodes; person++) {
+
+            // An unvisited person belongs to a newly discovered group.
+            if (!visited[person]) {
+
+                // Increase the group count before exploring its members.
+                groups++;
+
+                // Explore everyone connected to this person.
+                exploreGroup(person, adjMatrix, visited);
+            }
+        }
+
+        // Return the total number of connected components.
+        return groups;
+    }
+
+
+    /**
+     * Helper method: exploreGroup
+     *
+     * Uses DFS to visit every person connected to the current person
+     */
+    private void exploreGroup(
+            int person,
+            int[][] adjMatrix,
+            boolean[] visited) {
+
+        // Mark the current person as visited
+        visited[person] = true;
+
+        // Examine every possible connection in this person's matrix row
+        for (int neighbor = 0; neighbor < adjMatrix.length; neighbor++) {
+
+            // Only follow an existing connection to an unvisited person
+            if (adjMatrix[person][neighbor] == CONNECTED
+                    && !visited[neighbor]) {
+
+                // Continue DFS to discover everyone in this group
+                exploreGroup(neighbor, adjMatrix, visited);
+            }
+        }
     }
 
 }
