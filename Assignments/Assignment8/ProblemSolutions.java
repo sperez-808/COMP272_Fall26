@@ -21,6 +21,10 @@ public class ProblemSolutions {
     private static final int EXAM = 0;
     private static final int PREREQUISITE = 1;
 
+    // DFS states used to detect cycles in the directed graph
+    private static final int UNVISITED = 0;
+    private static final int VISITING = 1;
+    private static final int VISITED = 2;
 
     /**
      * Method canFinish
@@ -52,15 +56,63 @@ public class ProblemSolutions {
      * @param prerequisites pairs [a, b]: exam b must be passed before exam a
      * @return true if every exam can be completed, false otherwise
      */
-    public boolean canFinish(int numExams, int[][] prerequisites) {
+public boolean canFinish(int numExams, int[][] prerequisites) {
 
-        ArrayList<ArrayList<Integer>> adjList = getAdjList(numExams, prerequisites);
+        // Build the directed graph using the provided adjacency list method
+        ArrayList<ArrayList<Integer>> adjList =
+                getAdjList(numExams, prerequisites);
 
-        // ADD YOUR CODE HERE - DO NOT FORGET TO ADD YOUR NAME / SECTION
-        // NUMBER AT THE TOP OF THE FILE.
+        // Initially, every exam has not been visited
+        int[] states = new int[numExams];
 
-        throw new UnsupportedOperationException(
-                "not implemented: Implement canFinish()");
+        // Check every exam because the graph may have separate components
+        for (int exam = 0; exam < numExams; exam++) {
+
+            // Only start DFS if this exam has not been explored
+            if (states[exam] == UNVISITED) {
+
+                // If DFS finds a cycle, completing every exam is impossible
+                if (hasCycle(exam, adjList, states)) {
+                    return false;
+                }
+            }
+        }
+
+        // No cycles were found, so all exams can be completed
+        return true;
+    }
+
+    // Helper method: Uses DFS to determine whether a directed cycle exists
+    private boolean hasCycle(
+            int exam,
+            ArrayList<ArrayList<Integer>> adjList,
+            int[] states) {
+
+        // Mark this exam as currently being explored
+        states[exam] = VISITING;
+
+        // Explore every exam that depends on this exam
+        for (int neighbor : adjList.get(exam)) {
+
+            // Reaching a node on the current DFS path means a cycle exists
+            if (states[neighbor] == VISITING) {
+                return true;
+            }
+
+            // Explore neighbors that have not been visited yet
+            if (states[neighbor] == UNVISITED) {
+
+                // If a deeper search finds a cycle, report it immediately
+                if (hasCycle(neighbor, adjList, states)) {
+                    return true;
+                }
+            }
+        }
+
+        // All neighbors have been explored, so this exam is finished.
+        states[exam] = VISITED;
+
+        return false;
     }
 
 
@@ -153,12 +205,7 @@ public class ProblemSolutions {
         return groups;
     }
 
-
-    /**
-     * Helper method: exploreGroup
-     *
-     * Uses DFS to visit every person connected to the current person
-     */
+    // Helper method: Uses DFS to visit every person connected to the current person
     private void exploreGroup(
             int person,
             int[][] adjMatrix,
